@@ -99,7 +99,7 @@ export const projects = [
     preview: "https://tavoidkk.github.io/dos-fratellos/",
     tags: ["NextJS", "React", "PWA"],
     image: `${BASE}dos-fratellos.png`,
-    status: "Demo disponible",
+    status: "Producto web",
     accent: "#ef4444",
     slug: "dos-fratellos",
     year: "2026",
