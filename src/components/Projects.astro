@@ -48,13 +48,17 @@ import ProjectCard from './ProjectCard.astro';
     let openCard: HTMLElement | null = null;
     let animating = false;
 
-    const setExpanded = (card: HTMLElement, expanded: boolean) => {
+    const setExpanded = (card: HTMLElement, expanded: boolean, row = 0) => {
       const button = card.querySelector<HTMLButtonElement>('[data-project-more]');
       const details = card.querySelector<HTMLElement>('[data-project-details]');
       const label = button?.querySelector<HTMLElement>('[data-more-label]');
       const mark = button?.querySelector<HTMLElement>('[data-more-mark]');
 
       card.classList.toggle('is-expanded', expanded);
+      // Pin the card to its current grid row so a right-column card expands in
+      // place instead of being pushed to the next line by the auto-placement.
+      if (expanded && row > 0) card.style.gridRow = String(row);
+      else card.style.removeProperty('grid-row');
       button?.setAttribute('aria-expanded', String(expanded));
       if (label) label.textContent = expanded ? 'contraer' : 'expandir';
       if (mark) mark.textContent = expanded ? '[-]' : '[+]';
@@ -66,6 +70,29 @@ import ProjectCard from './ProjectCard.astro';
 
     const dimSiblings = (active: HTMLElement | null) => {
       cards.forEach((card) => card.toggleAttribute('data-dimmed', Boolean(active) && card !== active));
+    };
+
+    // Row the card currently occupies (tolerant to hover transforms), so we can
+    // keep it on the same line when it expands to full width.
+    const getRowIndex = (card: HTMLElement) => {
+      const cardTop = card.getBoundingClientRect().top;
+      const tops = cards
+        .map((c) => c.getBoundingClientRect().top)
+        .sort((a, b) => a - b);
+      const rows: number[] = [];
+      for (const top of tops) {
+        if (!rows.length || top - rows[rows.length - 1] > 10) rows.push(top);
+      }
+      let best = 1;
+      let bestDist = Infinity;
+      rows.forEach((top, i) => {
+        const dist = Math.abs(top - cardTop);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i + 1;
+        }
+      });
+      return best;
     };
 
     const morph = (card: HTMLElement, mutate: () => void, after?: () => void) => {
@@ -95,12 +122,13 @@ import ProjectCard from './ProjectCard.astro';
 
     const open = (card: HTMLElement) => {
       if (openCard === card) return;
+      const row = getRowIndex(card);
       morph(
         card,
         () => {
           if (openCard) setExpanded(openCard, false);
           openCard = card;
-          setExpanded(card, true);
+          setExpanded(card, true, row);
           dimSiblings(card);
         },
         () => {

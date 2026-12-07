@@ -92,4 +92,22 @@ export const projects = [
       "Observabilidad con Prometheus, Docker Compose y Caddy",
     ],
   },
+  {
+    title: "Fratello's Burger",
+    description: "Sitio de pedidos para una hamburguesería en Mene de Mauroa: menú interactivo con búsqueda y filtros, combos, carrito y checkout por WhatsApp, sección de ubicación y páginas legales. PWA desplegada en GitHub Pages.",
+    href: "",
+    preview: "https://tavoidkk.github.io/dos-fratellos/",
+    tags: ["NextJS", "React", "PWA"],
+    image: `${BASE}dos-fratellos.png`,
+    status: "Demo disponible",
+    accent: "#ef4444",
+    slug: "dos-fratellos",
+    year: "2026",
+    role: "Producto & full-stack",
+    highlights: [
+      "Menú interactivo con búsqueda, filtros y armado del pedido",
+      "Carrito y checkout por WhatsApp con retiro o delivery",
+      "Combos, ubicación, páginas legales y experiencia PWA",
+    ],
+  },
 ];
