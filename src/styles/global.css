@@ -97,15 +97,25 @@ body {
   letter-spacing: 0.02em;
 }
 
-.stagger-item {
+/* Progressive enhancement: content is visible by default and only hidden for
+   the reveal animation when JavaScript is available (html.js is set inline). */
+.js .stagger-item {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.4s var(--easing-circ-out), transform 0.4s var(--easing-circ-out);
 }
 
-.stagger-item.is-visible {
+.js .stagger-item.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .stagger-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* ===== Terminal shells: marco compartido por certificaciones, proyectos y heatmap ===== */

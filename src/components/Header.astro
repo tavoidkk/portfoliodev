@@ -1,14 +1,56 @@
-<header class="flex justify-center items-center py-4 md:py-5 w-full px-4">
-    <nav class="flex flex-wrap justify-center items-center gap-3 md:gap-x-8 text-sm md:text-base opacity-75">
-        <a href="#top" class="hover:opacity-100 transition-opacity">Inicio</a>
-        <a href="#experiencia" class="hover:opacity-100 transition-opacity">Experiencia</a>
-        <a href="#proyectos" class="hover:opacity-100 transition-opacity">Proyectos</a>
-        <a href="#certificaciones" class="hover:opacity-100 transition-opacity">Certificaciones</a>
-        <a href="#skills" class="hover:opacity-100 transition-opacity">Skills</a>
-        <a href="#about" class="hover:opacity-100 transition-opacity">Sobre Mí</a>
+<header class="sticky top-0 z-50 w-full border-b border-white/5 bg-[#0a0518]/80 backdrop-blur-md">
+    <nav class="mx-auto flex max-w-4xl flex-wrap justify-center items-center gap-x-1 gap-y-0.5 px-3 py-2.5 text-sm md:text-base" aria-label="Secciones">
+        <a href="#top" data-nav-link data-target="top" class="rounded-full px-3 py-1.5 opacity-75 transition hover:opacity-100 hover:bg-white/5">Inicio</a>
+        <a href="#experiencia" data-nav-link data-target="experiencia" class="rounded-full px-3 py-1.5 opacity-75 transition hover:opacity-100 hover:bg-white/5">Experiencia</a>
+        <a href="#proyectos" data-nav-link data-target="proyectos" class="rounded-full px-3 py-1.5 opacity-75 transition hover:opacity-100 hover:bg-white/5">Proyectos</a>
+        <a href="#certificaciones" data-nav-link data-target="certificaciones" class="rounded-full px-3 py-1.5 opacity-75 transition hover:opacity-100 hover:bg-white/5">Certificaciones</a>
+        <a href="#skills" data-nav-link data-target="skills" class="rounded-full px-3 py-1.5 opacity-75 transition hover:opacity-100 hover:bg-white/5">Skills</a>
+        <a href="#about" data-nav-link data-target="about" class="rounded-full px-3 py-1.5 opacity-75 transition hover:opacity-100 hover:bg-white/5">Sobre Mí</a>
     </nav>
 </header>
 
+<script>
+    const initNavSpy = () => {
+        const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+        if (!links.length) return;
+
+        const sections = links
+            .map((link) => {
+                const id = link.dataset.target;
+                const el = id && id !== 'top' ? document.getElementById(id) : null;
+                return el ? { id: el.id, el } : null;
+            })
+            .filter((entry): entry is { id: string; el: HTMLElement } => Boolean(entry));
+
+        const setActive = (id: string) => {
+            links.forEach((link) => link.classList.toggle('is-active', link.dataset.target === id));
+        };
+
+        const onScroll = () => {
+            const marker = window.scrollY + 130;
+            let current = 'top';
+            for (const { id, el } of sections) {
+                if (el.offsetTop <= marker) current = id;
+            }
+            setActive(current);
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        onScroll();
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initNavSpy, { once: true });
+    } else {
+        initNavSpy();
+    }
+</script>
+
 <style>
-    html{}
+    [data-nav-link].is-active {
+        opacity: 1;
+        color: #7cf9ff;
+        background: rgba(124, 249, 255, 0.08);
+    }
 </style>

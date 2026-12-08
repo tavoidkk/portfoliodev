@@ -2,37 +2,50 @@
 import GitHub from "./icons/GitHub.astro";
 import Mail from "./icons/Mail.astro";
 import LinkedIn from "./icons/LinkedIn.astro";
+
+const year = new Date().getFullYear();
 ---
 
 <footer class="w-full max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-  <div class="py-6 border-t border-gray-200 dark:border-neutral-700">
-    <div class="flex flex-wrap justify-between items-center gap-2">
-      <div>
-        <p class="font-bold text-xs text-gray-600 dark:text-neutral-400">
-          © 2025 Gustavo Vidal. Algunos derechos reservados
-        </p>
-      </div>
+  <div class="py-6 border-t border-white/10">
+    <div class="flex flex-wrap justify-between items-center gap-3">
+      <p class="font-bold text-xs text-neutral-400">
+        © {year} Gustavo Vidal. Algunos derechos reservados
+      </p>
 
-      <ul class="flex flex-wrap items-center">
-        <li class="inline-block relative pe-4 text-xs last:pe-0 last-of-type:before:hidden before:absolute before:top-1/2 before:end-1.5 before:-translate-y-1/2 before:size-[3px] before:rounded-full before:bg-gray-400 dark:text-neutral-500 dark:before:bg-neutral-600">
-          <a class="text-xs text-gray-500 underline hover:text-gray-800 hover:decoration-2 focus:outline-hidden focus:decoration-2 dark:text-neutral-500 dark:hover:text-neutral-400" href="mailto:gvidal0307@gmail.com" target="_blank" rel="noopener noreferrer">
-            <Mail class="inline size-7 mb-0.5"/>
+      <ul class="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a
+            class="grid place-items-center size-9 rounded-full text-neutral-400 transition-colors hover:text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            href="mailto:gvidal0307@gmail.com"
+            aria-label="Enviar correo a Gustavo Vidal"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Mail class="size-5" />
           </a>
-
         </li>
-        <li class="inline-block relative pe-4 text-xs last:pe-0 last-of-type:before:hidden before:absolute before:top-1/2 before:end-1.5 before:-translate-y-1/2 before:size-[3px] before:rounded-full before:bg-gray-400 dark:text-neutral-500 dark:before:bg-neutral-600">
-          <a class="text-xs text-gray-500 underline hover:text-gray-800 hover:decoration-2 focus:outline-hidden focus:decoration-2 dark:text-neutral-500 dark:hover:text-neutral-400" href="https://www.linkedin.com/in/tavovidal" target="_blank" rel="noopener noreferrer">
-            <LinkedIn class="inline size-6 mb-0.5 me-1"/>
+        <li>
+          <a
+            class="grid place-items-center size-9 rounded-full text-neutral-400 transition-colors hover:text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            href="https://www.linkedin.com/in/tavovidal"
+            aria-label="Perfil de LinkedIn de Gustavo Vidal"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <LinkedIn class="size-5" />
           </a>
-
         </li>
-        <li class="inline-block pe-4 text-xs">
-          <a class="text-xs text-gray-500 underline hover:text-gray-800 hover:decoration-2 focus:outline-hidden focus:decoration-2 dark:text-neutral-500 dark:hover:text-neutral-400" href="https://github.com/tavoidkk" target="_blank" rel="noopener noreferrer">
-            <GitHub class="inline size-6 mb-0.5 me-1" />
+        <li>
+          <a
+            class="grid place-items-center size-9 rounded-full text-neutral-400 transition-colors hover:text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            href="https://github.com/tavoidkk"
+            aria-label="Perfil de GitHub de Gustavo Vidal"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <GitHub class="size-5" />
           </a>
-          
-        </li>
-         <li class="inline-block">
         </li>
       </ul>
     </div>

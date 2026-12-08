@@ -28,7 +28,10 @@ import ProjectCard from './ProjectCard.astro';
       ))}
     </div>
 
-    <p class="projects-hint" aria-hidden="true">click / Enter expandir · Escape cerrar</p>
+    <p class="projects-hint" aria-hidden="true">
+      <span class="hidden sm:inline">click / Enter expandir · Escape cerrar</span>
+      <span class="sm:hidden">toca una tarjeta para expandir</span>
+    </p>
   </div>
 </section>
 

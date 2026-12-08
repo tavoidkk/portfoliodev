@@ -4,17 +4,44 @@ import '@fontsource/fira-code';
 import '../styles/global.css'
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import CodeIcon from "../components/icons/Code.astro";
 import BackgroundFx from '../components/BackgroundFx.astro';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Portfolio de Tavo - Desarrollador y Programador Web',
+	description = 'Desarrollador web full-stack e ingeniero de IA. Diseño productos web de punta a punta: frontend, infraestructura y los flujos de IA que los hacen funcionar.',
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://tavoidkk.github.io/');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(`${import.meta.env.BASE_URL}icon.webp`, site).href;
 ---
 <!doctype html>
 <html lang="es">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Portfolio de Tavo - Desarrollador y Programador Web</title>
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#0a0518" />
+		<link rel="canonical" href={canonical} />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Portfolio de Tavo" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
 		<link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+		<script is:inline>document.documentElement.classList.add('js');</script>
 	</head>
 	<body>
 		<BackgroundFx />
@@ -44,12 +71,13 @@ import BackgroundFx from '../components/BackgroundFx.astro';
 
 <style is:global>
 	:root{
-		color-scheme: light dark;
+		color-scheme: dark;
 	}
 
 	html{
 		font-family: 'Chiron GoRound TC', sans-serif;
 		scroll-behavior: smooth;
+		scroll-padding-top: 4.75rem;
 	}
 
 	body{

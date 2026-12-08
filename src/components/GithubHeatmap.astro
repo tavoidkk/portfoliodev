@@ -137,6 +137,7 @@ const formatUpdated = (iso: string) => {
         <>
           <p class="heatmap-total">{total ? `${total} contribuciones en el último año` : 'Actividad de GitHub'}</p>
           <div class="heatmap-wrap" data-heatmap-wrap>
+            <div class="heatmap-scroll">
             <svg
               class="github-heatmap"
               viewBox={`0 0 ${width} ${svgHeight}`}
@@ -165,6 +166,7 @@ const formatUpdated = (iso: string) => {
                 ))}
               </g>
             </svg>
+            </div>
             <div class="heatmap-tooltip" data-heatmap-tooltip role="status" aria-live="polite" aria-atomic="true">
               <span data-heatmap-tooltip-text></span>
             </div>
@@ -223,6 +225,7 @@ const formatUpdated = (iso: string) => {
     root.querySelectorAll('.gh-cell').forEach((cell) => {
       cell.addEventListener('pointerenter', () => showTip(cell));
       cell.addEventListener('pointermove', () => showTip(cell));
+      cell.addEventListener('pointerdown', () => showTip(cell));
       cell.addEventListener('pointerleave', hideTip);
     });
 
@@ -310,6 +313,12 @@ const formatUpdated = (iso: string) => {
 
   .heatmap-wrap { position: relative; }
 
+  .heatmap-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .heatmap-wrap::after {
     content: '';
     position: absolute;
@@ -395,9 +404,13 @@ const formatUpdated = (iso: string) => {
   }
 
   .gh-month text {
-    font-size: 8px;
+    font-size: 9px;
     fill: rgba(214, 226, 255, 0.45);
     font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  @media (max-width: 639px) {
+    .github-heatmap { min-width: 640px; }
   }
 
   @keyframes heatmap-drop {
