@@ -1,7 +1,7 @@
 {
   "username": "tavoidkk",
-  "total": 918,
-  "generatedAt": "2026-12-13T18:42:57.215Z",
+  "total": 928,
+  "generatedAt": "2026-12-14T20:16:31.722Z",
   "days": [
     {
       "date": "2025-12-14",
@@ -1825,8 +1825,13 @@
     },
     {
       "date": "2026-12-13",
-      "count": 0,
-      "level": 0
+      "count": 9,
+      "level": 2
+    },
+    {
+      "date": "2026-12-14",
+      "count": 1,
+      "level": 1
     }
   ]
 }
