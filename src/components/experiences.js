@@ -1,10 +1,10 @@
 export const experiences = [
   {
     date: "Febrero 2026 - Actualmente",
-    title: "AI & Automation Solutions Architect | Full-Stack Engineer",
+    title: "Tech Lead | Full-Stack, AI & Cloud Infrastructure",
     company: "Athena Business Group",
     description:
-      "Mi enfoque abarca desde la arquitectura de software hasta la automatización de crecimiento. Diseño ecosistemas integrados donde conecto la captación de prospectos en frío mediante extracción de bases de datos públicas y plataformas como Apollo para nutrir flujos de ventas potenciados por agentes de voz IA y Cold Email. A nivel de infraestructura, mantengo la integridad mediante un Data Vault central con APIs REST hacia el CRM, centralizo la autenticación con Authentik y acelero el desarrollo de aplicaciones SaaS",
+      "Responsable principal del área de Tecnología e Ingeniería, liderando de forma integral la arquitectura de software, la infraestructura cloud y la estrategia de automatización con IA para las operaciones comerciales e internas de la empresa. Infraestructura & Comunicaciones IT: Administración y aseguramiento de servidores en la nube, desplegando e integrando plataformas open-source y sistemas de comunicación crítica para los departamentos. IA & Automatización Operativa: Diseño e implementación de flujos automatizados y sistemas con Inteligencia Artificial para la validación de campañas de marketing y optimización de procesos internos. Desarrollo de Producto (Full-Stack): Desarrollo acelerado end-to-end de aplicaciones SaaS, herramientas internas para fuerza de ventas y landing pages de conversión.",
     href: "https://athenabusiness.group/",
   },
   {
@@ -14,13 +14,5 @@ export const experiences = [
     description:
       "Lider de proyecto para la implementación de un sistema de gestión de logística en una ferretería local abarcando la optimización de procesos logísticos, IoT y movilidad web.",
     href: "",
-  },
-  {
-    date: "Septiembre 2021 - Julio 2026",
-    title: "Experiencia en desarrollo de software y web",
-    company: "Universidad Rafael Belloso Chacin",
-    description:
-      "Desde 2021, he desarrollado varios proyectos personales y académicos, adquiriendo experiencia en el diseño, desarrollo e implementación de aplicaciones web. He trabajado con tecnologías como Python, JavaScript, React, y MySQL, aplicando buenas prácticas de desarrollo, patrones de diseño y principios de arquitectura de software. Cuento con experiencia desarrollando software, aunque aún no he trabajado en una empresa.",
-    href: "https://www.urbe.edu/",
   },
 ];
